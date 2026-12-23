@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Merry Christmas 🎄</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#0b1633" />
+    <meta property="og:title" content="Merry Christmas 🎄" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:image" content="https://example.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A glowing star on top of a Christmas tree in the dark" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:description" content="Something is waiting under the tree." />
+    <link rel="preload" href="fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Christmas" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="scene" role="img" aria-label="A Christmas tree with presents underneath">
+      <div id="wide">
+        <svg id="skyS" viewBox="0 -24 400 838" preserveAspectRatio="xMidYMax meet"></svg>
+        <svg id="worldS" viewBox="0 -24 400 838" preserveAspectRatio="xMidYMax meet"></svg>
+      </div>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas
+    ><canvas
+      id="fx2"
+      aria-hidden="true"
+      style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20"
+    ></canvas>
+    <div class="bar">
+      <span class="pills"
+        ><span class="pill">🎁 <span id="cnt">0</span> / 6</span
+        ><button class="pill" id="secB" type="button" aria-label="Secrets found">
+          ✨ <span id="scnt">0</span> / <span id="stot">40</span>
+        </button></span
+      ><span>for <span class="to-name"></span></span>
+    </div>
+    <button id="snd" class="off" type="button" aria-label="Sound">🔊</button>
+    <div id="intro" role="button" tabindex="0" aria-label="Tap the star to light everything">
+      <canvas id="introC"></canvas>
+      <p id="introT">← tap here</p>
+    </div>
+    <div id="big" role="dialog" aria-modal="true" aria-label="Ornament">
+      <div id="bigW"><img id="bigI" alt="" /></div>
+      <p id="bigP"></p>
+      <small id="bigN"></small>
+    </div>
+    <div id="tell" role="dialog" aria-modal="true" aria-labelledby="tellT">
+      <div class="endc">
+        <h2 id="tellT"></h2>
+        <p>Tell <span class="from-name"></span>, so they can get to work.</p>
+        <button class="play" id="tellGo" type="button">Send it 📨</button>
+        <button class="bxs" id="tellX" type="button">Later</button>
+      </div>
+    </div>
+    <div class="dlg" id="sec" role="dialog" aria-modal="true" aria-labelledby="secT">
+      <div class="endc">
+        <h2 id="secT"></h2>
+        <p id="secS"></p>
+        <ul id="secL"></ul>
+        <button class="play" id="secX" type="button">Keep looking</button>
+        <button class="bxs" id="secAgain" type="button" hidden>See the surprise again</button>
+      </div>
+    </div>
+    <div class="hint" id="hint">tap a present 🎁 · drag to look around</div>
+    <button class="arr" id="arrL" type="button" aria-label="Look left">‹</button
+    ><button class="arr r" id="arrR" type="button" aria-label="Look right">›</button>
+    <div class="toast" id="toast"></div>
+
+    <section class="view" id="v-songs">
+      <button class="back" type="button">← back to the tree</button>
+      <h2 class="t">Songs for you</h2>
+      <svg id="tt" viewBox="0 0 340 270" role="img" aria-label="A record player. Tap to drop the needle.">
+        <defs>
+          <linearGradient id="wd" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8a5532" />
+            <stop offset="1" stop-color="#3f2415" />
+          </linearGradient>
+          <radialGradient id="vn">
+            <stop offset="0" stop-color="#2c2c32" />
+            <stop offset=".6" stop-color="#121216" />
+            <stop offset="1" stop-color="#1d1d22" />
+          </radialGradient>
+          <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7aa0ff" />
+            <stop offset="1" stop-color="#25409c" />
+          </linearGradient>
+          <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0" />
+            <stop offset=".5" stop-color="#fff" stop-opacity=".18" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2f3f8" />
+            <stop offset="1" stop-color="#9ea2b0" />
+          </linearGradient>
+          <filter id="bl"><feGaussianBlur stdDeviation="3" /></filter>
+        </defs>
+        <rect x="4" y="6" width="332" height="258" rx="18" fill="url(#wd)" />
+        <rect x="4" y="6" width="332" height="258" rx="18" fill="none" stroke="#ffffff30" stroke-width="2" />
+        <rect x="14" y="16" width="312" height="238" rx="12" fill="#25252b" />
+        <rect x="14" y="16" width="312" height="238" rx="12" fill="none" stroke="#ffffff18" />
+        <circle cx="124" cy="135" r="103" fill="#2f2f36" stroke="#9a9aa8" stroke-width="2.5" />
+        <g id="rec">
+          <circle cx="124" cy="135" r="96" fill="url(#vn)" />
+          <g fill="none" stroke="#ffffff" stroke-width=".8" opacity=".1">
+            <circle cx="124" cy="135" r="91" />
+            <circle cx="124" cy="135" r="85" />
+            <circle cx="124" cy="135" r="79" />
+            <circle cx="124" cy="135" r="73" />
+            <circle cx="124" cy="135" r="67" />
+            <circle cx="124" cy="135" r="61" />
+            <circle cx="124" cy="135" r="55" />
+            <circle cx="124" cy="135" r="49" />
+          </g>
+          <circle cx="124" cy="135" r="42" fill="url(#lb)" />
+          <g transform="translate(12 -5)">
+            <path d="M100 132a11 11 0 1 0 8 17 9 9 0 0 1-8-17z" fill="#ffe9a8" />
+            <circle cx="124" cy="128" r="1.6" fill="#fff" />
+            <circle cx="130" cy="140" r="1.2" fill="#fff" />
+            <circle cx="122" cy="152" r="1.4" fill="#fff" />
+            <circle cx="134" cy="147" r="2" fill="#fff" opacity=".8" />
+          </g>
+          <clipPath id="lbc"><circle cx="124" cy="135" r="42" /></clipPath>
+          <image
+            id="lbImg"
+            x="82"
+            y="93"
+            width="84"
+            height="84"
+            preserveAspectRatio="xMidYMid slice"
+            clip-path="url(#lbc)"
+            opacity="0"
+          />
+          <circle cx="124" cy="135" r="41.5" fill="none" stroke="#00000066" stroke-width="2" />
+          <circle cx="124" cy="135" r="5" fill="#1a1a1f" />
+          <circle cx="124" cy="135" r="3" fill="#e8e8ee" />
+        </g>
+        <g transform="translate(12 -5)" pointer-events="none">
+          <path d="M112 140L144.8 49.8A96 96 0 0 1 190.6 84.9Z" fill="url(#sh)" />
+          <path d="M112 140L79.2 230.2A96 96 0 0 1 33.4 195.1Z" fill="url(#sh)" />
+        </g>
+        <circle id="led" cx="304" cy="132" r="4.5" fill="#ff4a4a" opacity=".25" />
+        <circle cx="304" cy="200" r="14" fill="#16161a" stroke="#8a8a96" stroke-width="2" />
+        <path d="M304 200V189" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+        <text x="304" y="231" text-anchor="middle" font-size="9" fill="#c9c9d3" font-family="system-ui">
+          33
+        </text>
+        <rect x="294" y="150" width="20" height="9" rx="2" fill="#3a3a42" />
+        <rect x="294" y="164" width="20" height="9" rx="2" fill="#3a3a42" />
+        <g id="armSh" filter="url(#bl)" opacity=".25" transform="translate(302 44) rotate(108)">
+          <rect x="-14" y="-3" width="190" height="6" rx="3" fill="#000" />
+          <circle r="17" fill="#000" />
+        </g>
+        <g id="arm" transform="translate(302 44) rotate(108)">
+          <circle r="17" fill="url(#mt)" stroke="#6b6f7c" stroke-width="1.5" />
+          <circle r="8" fill="#3a3d47" />
+          <rect x="-42" y="-9" width="28" height="18" rx="4" fill="#3a3d47" />
+          <rect x="-36" y="-9" width="3" height="18" fill="#8a8e9c" />
+          <rect x="-14" y="-2.8" width="190" height="5.6" rx="2.8" fill="url(#mt)" />
+          <path d="M174-6L198-5 200 5 174 6Z" fill="#d9dce6" stroke="#6b6f7c" stroke-width="1" />
+          <rect x="180" y="-2" width="12" height="4" rx="1" fill="#5b8cff" />
+          <circle r="3" fill="#ff5a5a" opacity=".0" />
+        </g>
+      </svg>
+      <div class="npc" id="np">
+        <div class="album" id="album"></div>
+        <div class="npt">
+          <small id="npS">Tap the record to play</small><b id="npB">Songs for you</b
+          ><span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <button id="playBtn" type="button" aria-label="Drop the needle">▶&#xFE0E;</button>
+      </div>
+      <div id="sp"></div>
+    </section>
+    <section class="view" id="v-letter">
+      <button class="back" type="button">← back to the tree</button>
+      <div class="lbox" id="lbox">
+        <button class="lenv" id="lenv" type="button" aria-label="Open the letter">
+          <span class="lin"></span><span class="stub2"><i></i><i></i><i></i></span><span class="fro"></span
+          ><span class="flp"></span><span class="wax"><svg viewBox="-12 -12 24 24" id="waxS"></svg></span
+          ><span class="adr">For <span class="to-name"></span></span>
+        </button>
+        <p class="soft lhi">tap to break the seal</p>
+        <div class="paper" id="lt"></div>
+      </div>
+    </section>
+    <section class="view" id="v-coupons">
+      <button class="back" type="button">← back to the tree</button>
+      <h2 class="t">Coupons</h2>
+      <p class="soft" style="margin-top: -6px">swipe to browse · tap a tag to flip it</p>
+      <div class="kc">
+        <div class="rail"></div>
+        <div class="strip" id="strip"></div>
+      </div>
+      <div class="ksl">
+        <input
+          type="range"
+          id="kslide"
+          min="0"
+          max="5"
+          value="0"
+          step="0.001"
+          aria-label="Slide through the coupons"
+        />
+        <div class="kcount" id="kcount">1 / 6</div>
+      </div>
+    </section>
+
+    <section class="view" id="v-open">
+      <button class="back" type="button">← back to the tree</button>
+      <h2 class="t">Open when…</h2>
+      <p class="soft" style="margin-top: -6px">tap an envelope</p>
+      <div class="envs" id="envs"></div>
+      <div class="note" id="note"><div class="paper" id="npaper"></div></div>
+    </section>
+    <section class="view full" id="v-moon">
+      <button class="back" type="button">← back to the tree</button
+      ><canvas id="globe" role="img" aria-label="Two places under the same sky"></canvas
+      ><svg id="moonSvg" viewBox="-70 -70 140 140" aria-hidden="true"></svg>
+      <div class="mtop">
+        <h2 class="t">Under the same moon</h2>
+        <p id="moonTxt"></p>
+      </div>
+      <div class="gb" id="gbA"></div>
+      <div class="gb" id="gbB"></div>
+      <div class="mbtn">
+        <button id="dayB" type="button">▶&#xFE0E; See a whole day</button
+        ><button id="nowB" type="button" disabled>↺ Reset to now</button>
+      </div>
+    </section>
+    <section class="view" id="v-watch">
+      <button class="back" type="button">← back to the tree</button>
+      <h2 class="t">Watch list</h2>
+      <div class="wprog"><div id="wbar"></div></div>
+      <p class="soft" id="wcnt" style="margin-top: 6px"></p>
+      <div class="wbar2">
+        <button id="wAddB" type="button">＋ Add something</button
+        ><button id="wShB" type="button">Share the list</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="wl" id="wl"></div>
+    </section>
+    <section class="view" id="v-wadd">
+      <button class="back" type="button">← back to the list</button>
+      <h2 class="t" id="waT">Add something to watch</h2>
+      <div class="wfm">
+        <label for="waN">What is it called?</label
+        ><input
+          type="text"
+          id="waN"
+          maxlength="60"
+          autocomplete="off"
+          placeholder="Name of the movie or series"
+        />
+        <span class="lb">What is it?</span>
+        <div class="pk" id="waK"></div>
+        <span class="lb">Where is it from?</span>
+        <div class="pk" id="waU"></div>
+        <div id="waX"></div>
+        <label for="waO">Why should we watch it? (optional)</label
+        ><input type="text" id="waO" maxlength="110" autocomplete="off" placeholder="Because…" />
+        <button class="play" id="waS" type="button">Add it to the list 🍿</button
+        ><button class="bxs" id="waD" type="button" hidden>Remove it from the list</button>
+      </div>
+    </section>
+    <section class="view" id="v-wshare">
+      <button class="back" type="button">← back to the list</button>
+      <h2 class="t">Share the list</h2>
+      <img id="wsI" alt="A picture of your watch list" /><button class="play" id="wsG" type="button">
+        Send it to <span class="from-name"></span> 🍿</button
+      ><button class="bxs" id="wsC" type="button">Copy as text</button>
+    </section>
+    <section class="view" id="v-shop">
+      <button class="back" type="button">← back to the tree</button>
+      <div class="awn"></div>
+      <h2 class="t">Snack shop</h2>
+      <p class="soft" id="shopSub" style="margin-top: -6px"></p>
+      <div class="wprog"><div id="sbar"></div></div>
+      <div class="shop" id="shop"></div>
+    </section>
+    <section class="view" id="v-box">
+      <button class="back" type="button">← back to the shop</button>
+      <h2 class="t">Your snack box</h2>
+      <p class="soft" id="bxSub" style="margin-top: -8px"></p>
+      <canvas id="bxc" role="img" aria-label="Your snack box"></canvas>
+      <div id="bxEdit">
+        <div class="bxl" id="bxl"></div>
+        <div class="bxp">
+          <label for="bxAdd">Want something that is not at the snack bar?</label>
+          <div class="bxr">
+            <input
+              type="text"
+              id="bxAdd"
+              maxlength="32"
+              autocomplete="off"
+              placeholder="Write a snack"
+            /><button id="bxPlus" type="button">Add</button>
+          </div>
+          <div class="bxt" id="bxt"></div>
+          <label for="bxNote">Anything you want to change?</label
+          ><textarea
+            id="bxNote"
+            maxlength="220"
+            rows="2"
+            placeholder="White chocolate instead of milk, extra bears…"
+          ></textarea>
+        </div>
+        <button class="play" id="bxClose" type="button">Close the box 🎁</button>
+      </div>
+      <div id="bxDone" hidden>
+        <button class="play" id="bxSend" type="button">Send it to <span class="from-name"></span> 📦</button
+        ><button class="bxs" id="bxCopy" type="button">Copy the list</button
+        ><button class="bxs" id="bxOpen" type="button">Open it again</button>
+      </div>
+    </section>
+    <section class="view full" id="v-game">
+      <button class="back" type="button">← back to the shop</button><canvas id="gc"></canvas
+      ><button id="gmute" type="button" aria-label="Sound"></button
+      ><input
+        type="text"
+        id="gname"
+        maxlength="12"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Name of your chocolate"
+        placeholder="Name your bar"
+      />
+      <div class="govr off" id="govr"></div>
+    </section>
+    <script src="js/content.js" defer></script>
+    <script src="js/core.js" defer></script>
+    <script src="js/art.js" defer></script>
+    <script src="js/bunnies.js" defer></script>
+    <script src="js/places.js" defer></script>
+    <script src="js/scene.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/secrets.js" defer></script>
+    <script src="js/coupons.js" defer></script>
+    <script src="js/letter.js" defer></script>
+    <script src="js/songs.js" defer></script>
+    <script src="js/open-when.js" defer></script>
+    <script src="js/land-data.js" defer></script>
+    <script src="js/moon.js" defer></script>
+    <script src="js/watchlist.js" defer></script>
+    <script src="js/shop.js" defer></script>
+    <script src="js/snack-box.js" defer></script>
+    <script src="js/sounds.js" defer></script>
+    <script src="js/ambience.js" defer></script>
+    <script src="js/game-kit.js" defer></script>
+    <script src="js/game-bears.js" defer></script>
+    <script src="js/game-cola.js" defer></script>
+    <script src="js/game-cake.js" defer></script>
+    <script src="js/game-chocolate.js" defer></script>
+    <script src="js/game-merge.js" defer></script>
+    <script src="js/intro.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
